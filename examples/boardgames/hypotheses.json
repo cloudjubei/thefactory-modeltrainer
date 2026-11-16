@@ -11850,10 +11850,17 @@
       "proof": "tests/test_c49_bf1_evidence.py::test_c49_bf1_best_first_with_maps_proves_twice_as_many_as_depth_first",
       "note": "Seen before registering (scratch, never proven): pilots on 82 leaf positions of G3's game (pilot 2's sample) at 4,000 positions evaluated each: best-first with maps proved 40 of 45 with a known map and 14 of 29 whose map has exceptions (8 positions hit the hour ceiling); depth-first with maps 17 of 46 and 0 of 36; best-first with no maps 8 of 46 and 0 of 36; every proof passed composed.check. The registered sample is drawn from T8's game (Z2's), which no pilot used. No arm reads a solver; the solver's values are taken afterwards as a grader.",
       "registered_at": "2026-11-11T08:25:11.518724+00:00",
-      "evidence": [],
+      "evidence": [
+        {
+          "proof": "tests/test_c49_bf1_evidence.py::test_c49_bf1_best_first_with_maps_proves_twice_as_many_as_depth_first",
+          "ok": true,
+          "detail": ".                                                                        [100%]\n1 passed in 510.80s (0:08:30)",
+          "drawn_at": "2026-11-11T15:35:45.183007+00:00"
+        }
+      ],
       "data": {
         "path": "evidence/c49_bf1.json.gz",
-        "started": null
+        "started": "2026-11-11T08:25:31+00:00"
       },
       "pins": {
         "harness/floor_bf1.py": "cea80a05c3b241f5a60f47b1cdf3469e15ffc985e5ac9b5ad4508cd6914e5fdc",
@@ -11875,10 +11882,17 @@
       "proof": "tests/test_c49_bf1_evidence.py::test_c49_bf1_best_first_with_maps_proves_twice_as_many_as_with_no_maps",
       "note": "Seen before registering (scratch, never proven): pilots on 82 leaf positions of G3's game (pilot 2's sample) at 4,000 positions evaluated each: best-first with maps proved 40 of 45 with a known map and 14 of 29 whose map has exceptions (8 positions hit the hour ceiling); depth-first with maps 17 of 46 and 0 of 36; best-first with no maps 8 of 46 and 0 of 36; every proof passed composed.check. The registered sample is drawn from T8's game (Z2's), which no pilot used. No arm reads a solver; the solver's values are taken afterwards as a grader.",
       "registered_at": "2026-11-11T08:25:24.774304+00:00",
-      "evidence": [],
+      "evidence": [
+        {
+          "proof": "tests/test_c49_bf1_evidence.py::test_c49_bf1_best_first_with_maps_proves_twice_as_many_as_with_no_maps",
+          "ok": true,
+          "detail": ".                                                                        [100%]\n1 passed in 480.97s (0:08:00)",
+          "drawn_at": "2026-11-11T15:43:52.714869+00:00"
+        }
+      ],
       "data": {
         "path": "evidence/c49_bf1.json.gz",
-        "started": null
+        "started": "2026-11-11T08:25:31+00:00"
       },
       "pins": {
         "harness/floor_bf1.py": "cea80a05c3b241f5a60f47b1cdf3469e15ffc985e5ac9b5ad4508cd6914e5fdc",
@@ -11900,10 +11914,17 @@
       "proof": "tests/test_c49_bf1_evidence.py::test_c49_bf1_every_proof_holds",
       "note": "Seen before registering (scratch, never proven): pilots on 82 leaf positions of G3's game (pilot 2's sample) at 4,000 positions evaluated each: best-first with maps proved 40 of 45 with a known map and 14 of 29 whose map has exceptions (8 positions hit the hour ceiling); depth-first with maps 17 of 46 and 0 of 36; best-first with no maps 8 of 46 and 0 of 36; every proof passed composed.check. The registered sample is drawn from T8's game (Z2's), which no pilot used. No arm reads a solver; the solver's values are taken afterwards as a grader.",
       "registered_at": "2026-11-11T08:25:25.197053+00:00",
-      "evidence": [],
+      "evidence": [
+        {
+          "proof": "tests/test_c49_bf1_evidence.py::test_c49_bf1_every_proof_holds",
+          "ok": true,
+          "detail": ".                                                                        [100%]\n1 passed in 476.12s (0:07:56)",
+          "drawn_at": "2026-11-11T15:51:57.823270+00:00"
+        }
+      ],
       "data": {
         "path": "evidence/c49_bf1.json.gz",
-        "started": null
+        "started": "2026-11-11T08:25:31+00:00"
       },
       "pins": {
         "harness/floor_bf1.py": "cea80a05c3b241f5a60f47b1cdf3469e15ffc985e5ac9b5ad4508cd6914e5fdc",
@@ -11917,6 +11938,98 @@
         "harness/strategy_file.py": "77391b8dc0beac70db25bce173b3351fbcb33077b5e33216f0c1fda13c084a39"
       },
       "inconclusive_proof": "tests/test_c49_bf1_evidence.py::test_c49_bf1_soundness_is_undecidable"
+    },
+    "h401": {
+      "id": "h401",
+      "claim": "\u00a73.7 BF1 (after the data): of the 94 positions sampled, 5 were cut short, all by best-first proving with maps and all whose map has exceptions; of the 89 counted, best first with maps proved 68 (53 of 56 whose map has none, 15 of 33 whose map has exceptions), depth first with maps 16 (15 and 1), best first with no maps 6 (6 and 0); no arm refuted a position, and best first with maps proved every position either other arm proved: 52 more than depth first, 62 more than no maps.",
+      "mode": "test",
+      "proof": "tests/test_c49_bf1_after_evidence.py::test_c49_bf1_best_first_with_maps_proves_68_of_89_and_every_position_the_others_prove",
+      "note": "Registered after the data: a description of BF1's evidence, not a prediction.",
+      "registered_at": "2026-11-11T15:52:23.337395+00:00",
+      "evidence": [
+        {
+          "proof": "tests/test_c49_bf1_after_evidence.py::test_c49_bf1_best_first_with_maps_proves_68_of_89_and_every_position_the_others_prove",
+          "ok": true,
+          "detail": ".                                                                        [100%]\n1 passed in 0.35s",
+          "drawn_at": "2026-11-11T15:52:24.176357+00:00"
+        }
+      ],
+      "data": {
+        "path": "evidence/c49_bf1.json.gz",
+        "started": "2026-11-11T08:25:31+00:00"
+      },
+      "pins": {
+        "tests/test_c49_bf1_after_evidence.py": "c82b7acd596722c20853aca2db2baa1b451fc97ee67eb5af87b5c1ef0f1cc10e",
+        "tests/test_c49_bf1_evidence.py": "841cbe1c65d334459ccc3a3a6a09a5bf42283f1ab7c75ec9a275070d76fb81b6",
+        "harness/floor_bf1.py": "cea80a05c3b241f5a60f47b1cdf3469e15ffc985e5ac9b5ad4508cd6914e5fdc"
+      }
+    },
+    "h402": {
+      "id": "h402",
+      "claim": "\u00a73.7 DL1: on harness.floor_dl1's fresh sample of the side's positions of T8's game (12 for each count of stones 8 to 16, none the empty map wins outright, none of the pilots'; positions either arm cut short at 3,600 seconds left out, at least 40 counted), best-first proving with maps and delayed evaluation (harness.delayed, no guide, composition on) proves at least twice as many as best-first proving with maps that evaluates every new position (harness.best_first) with the same work: 20M lookups of the rule's facts, 50 trials a map search, the bound 5,000. Refuted at 1.2 times as many or fewer; inconclusive between.",
+      "mode": "test",
+      "proof": "tests/test_c49_dl1_evidence.py::test_c49_dl1_delayed_evaluation_proves_twice_as_many",
+      "note": "Seen before registering (scratch, never proven): on 11 of T8's own open positions (8-14 stones, Random(17), 4 a count) at 20M lookups, delayed with no guide proved 7, eager 3 (eager with mobility 4, delayed with mobility 6); that pilot stored no proofs. The registered sample leaves those positions out. No arm reads a solver; the solver's values are taken afterwards as a grader.",
+      "registered_at": "2026-11-16T11:25:15.438497+00:00",
+      "evidence": [
+        {
+          "proof": "tests/test_c49_dl1_evidence.py::test_c49_dl1_delayed_evaluation_proves_twice_as_many",
+          "ok": false,
+          "detail": "E         - supported\nE         + inconclusive\n\ntests/test_c49_dl1_evidence.py:43: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_c49_dl1_evidence.py::test_c49_dl1_delayed_evaluation_proves_twice_as_many\n1 failed in 366.58s (0:06:06)",
+          "drawn_at": "2026-11-16T17:22:39.213839+00:00",
+          "inconclusive": true
+        }
+      ],
+      "data": {
+        "path": "evidence/c49_dl1.json.gz",
+        "started": "2026-11-16T11:25:22+00:00"
+      },
+      "pins": {
+        "harness/floor_dl1.py": "4290c008e31e115eebba3212f0d95d6309e0d6f79e6deb23e296e35661657830",
+        "tests/test_c49_dl1_evidence.py": "e609dbf5ca197fd5b3d6f92cf156c0cd98c8066594de19cbe3ae14043136f123",
+        "tests/test_floor_dl1.py": "bcb542074c9c76e08a81b03fef6eecdca369bbf6a03581a456274e042ff10530",
+        "scripts/c4_delayed.py": "3f6c637c3fe61fe1b706ac9e3bfd8c40a8aecedb05a589e2089944f4a0a0820e",
+        "harness/delayed.py": "9d51dfcfc7d9fdf0e3c3d6dfe178fe62ebfe0f60850f36df53b0ef8c48d0bc08",
+        "harness/guided.py": "7a209cf06b28ab7bb1fd1abdbd06094a8ba1aff4b1375126990970701d752080",
+        "harness/best_first.py": "7847278d95f7e6556d40c4365e4b03bf41cb2c78e2dc00ecebfd252475c0bc5c",
+        "harness/fast_facts.py": "abf1de08a747d025951c08b00586d925baa158f812bb5ef0c447cfddddfeda15",
+        "harness/self_proof.py": "52fb09c060ed1f3dcbcd38e810c6095c0f205ca4c894dc3a301a498aa28ce8ac",
+        "harness/composed.py": "c969f909036413c7519b68a300f59af4460812d4b60ae854cb34584d59e96ec4"
+      },
+      "inconclusive_proof": "tests/test_c49_dl1_evidence.py::test_c49_dl1_delayed_vs_eager_is_undecidable"
+    },
+    "h403": {
+      "id": "h403",
+      "claim": "\u00a73.7 DL1: every proof either arm gives on harness.floor_dl1's sample, counted or not, passes harness.composed's check when rebuilt from the stored proof, and the solver, as a grader only, finds every proved position won.",
+      "mode": "test",
+      "proof": "tests/test_c49_dl1_evidence.py::test_c49_dl1_every_proof_holds",
+      "note": "Every BF1 proof held (h400). Inconclusive if no arm proves anything.",
+      "registered_at": "2026-11-16T11:25:16.444609+00:00",
+      "evidence": [
+        {
+          "proof": "tests/test_c49_dl1_evidence.py::test_c49_dl1_every_proof_holds",
+          "ok": true,
+          "detail": ".                                                                        [100%]\n1 passed in 192.49s (0:03:12)",
+          "drawn_at": "2026-11-16T17:29:28.433044+00:00"
+        }
+      ],
+      "data": {
+        "path": "evidence/c49_dl1.json.gz",
+        "started": "2026-11-16T11:25:22+00:00"
+      },
+      "pins": {
+        "harness/floor_dl1.py": "4290c008e31e115eebba3212f0d95d6309e0d6f79e6deb23e296e35661657830",
+        "tests/test_c49_dl1_evidence.py": "e609dbf5ca197fd5b3d6f92cf156c0cd98c8066594de19cbe3ae14043136f123",
+        "tests/test_floor_dl1.py": "bcb542074c9c76e08a81b03fef6eecdca369bbf6a03581a456274e042ff10530",
+        "scripts/c4_delayed.py": "3f6c637c3fe61fe1b706ac9e3bfd8c40a8aecedb05a589e2089944f4a0a0820e",
+        "harness/delayed.py": "9d51dfcfc7d9fdf0e3c3d6dfe178fe62ebfe0f60850f36df53b0ef8c48d0bc08",
+        "harness/guided.py": "7a209cf06b28ab7bb1fd1abdbd06094a8ba1aff4b1375126990970701d752080",
+        "harness/best_first.py": "7847278d95f7e6556d40c4365e4b03bf41cb2c78e2dc00ecebfd252475c0bc5c",
+        "harness/fast_facts.py": "abf1de08a747d025951c08b00586d925baa158f812bb5ef0c447cfddddfeda15",
+        "harness/self_proof.py": "52fb09c060ed1f3dcbcd38e810c6095c0f205ca4c894dc3a301a498aa28ce8ac",
+        "harness/composed.py": "c969f909036413c7519b68a300f59af4460812d4b60ae854cb34584d59e96ec4"
+      },
+      "inconclusive_proof": "tests/test_c49_dl1_evidence.py::test_c49_dl1_soundness_is_undecidable"
     }
   }
 }

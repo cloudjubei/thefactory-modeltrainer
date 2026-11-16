@@ -1,0 +1,62 @@
+{
+  "file": "harness/guided.py",
+  "tests": ["tests/test_guided.py"],
+  "timeout": 300,
+  "mutations": [
+    {
+      "name": "mobility proves at two",
+      "old": "    return 1, len(search.facts.safe_moves(state))\n",
+      "new": "    return 2, len(search.facts.safe_moves(state))\n"
+    },
+    {
+      "name": "mobility refutes at one",
+      "old": "    return 1, len(search.facts.safe_moves(state))\n",
+      "new": "    return 1, 1\n"
+    },
+    {
+      "name": "losses walk of a real map",
+      "old": "failing(search.facts, state, {}, prover",
+      "new": "failing(search.facts, state, {c: min(i, prover.n_levels - 1) for i, c in enumerate(reversed(search.facts.empty_cells(state)))}, prover"
+    },
+    {
+      "name": "losses no limit",
+      "old": "prover.deadline, limit=k,",
+      "new": "prover.deadline, limit=None,"
+    },
+    {
+      "name": "losses walk past proved",
+      "old": "stop=prover.proved if prover.compose else None)",
+      "new": "stop=None)"
+    },
+    {
+      "name": "losses saturate at k",
+      "old": "else k + 1\n",
+      "new": "else k\n"
+    },
+    {
+      "name": "losses cut walk counted",
+      "old": "if walk[\"status\"] == \"ok\" else",
+      "new": "if walk[\"status\"] != \"over\" else"
+    },
+    {
+      "name": "losses no floor",
+      "old": "return max(1, lost), len",
+      "new": "return lost, len"
+    },
+    {
+      "name": "losses refute at one",
+      "old": "        return max(1, lost), len(search.facts.safe_moves(state))",
+      "new": "        return max(1, lost), 1"
+    },
+    {
+      "name": "guide never used",
+      "old": "            node.pn, node.dn = self.guide(self, node.state)",
+      "new": "            pass"
+    },
+    {
+      "name": "guide on decided positions",
+      "old": "        if node.pn not in (0, INF):",
+      "new": "        if True:"
+    }
+  ]
+}

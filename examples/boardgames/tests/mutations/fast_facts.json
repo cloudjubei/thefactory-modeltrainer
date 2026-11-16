@@ -1,0 +1,87 @@
+{
+  "file": "harness/fast_facts.py",
+  "tests": ["tests/test_fast_facts.py"],
+  "timeout": 300,
+  "mutations": [
+    {
+      "name": "game's facts never used",
+      "old": "        if rule_facts is None or self.safe_depth != 1 or self.forcing or self.order != \"lowest\":",
+      "new": "        if True:"
+    },
+    {
+      "name": "two-ply safety not refused",
+      "old": "rule_facts is None or self.safe_depth != 1 or self.forcing",
+      "new": "rule_facts is None or self.forcing"
+    },
+    {
+      "name": "forcing not refused",
+      "old": "self.safe_depth != 1 or self.forcing or self.order",
+      "new": "self.safe_depth != 1 or self.order"
+    },
+    {
+      "name": "other orders not refused",
+      "old": " or self.order != \"lowest\":",
+      "new": ":"
+    },
+    {
+      "name": "asked every time",
+      "old": "        if key not in self._facts:\n            wins, safe, cells",
+      "new": "        if True:\n            wins, safe, cells"
+    },
+    {
+      "name": "never forgotten",
+      "old": "            if len(self._facts) >= self.limit:\n                self._facts.clear()\n                self.cleared += 1\n",
+      "new": ""
+    },
+    {
+      "name": "forgotten one late",
+      "old": "            if len(self._facts) >= self.limit:",
+      "new": "            if len(self._facts) > self.limit:"
+    },
+    {
+      "name": "clearings not counted",
+      "old": "                self.cleared += 1\n",
+      "new": ""
+    },
+    {
+      "name": "chosen not the safe moves",
+      "old": "            self._facts[key] = (wins, safe, cells, safe, {})",
+      "new": "            self._facts[key] = (wins, wins or safe, cells, safe, {})"
+    }
+  ],
+  "last_run": {
+    "at": "2026-11-12T09:44:45+00:00",
+    "killed": 9,
+    "survived": [],
+    "killed_by": {
+      "game's facts never used": [
+        "test_the_game_s_facts_are_asked_once_a_position_and_forgotten_when_full"
+      ],
+      "two-ply safety not refused": [
+        "test_a_rule_setting_the_game_s_facts_do_not_cover_takes_facts_own_path[settings0]"
+      ],
+      "forcing not refused": [
+        "test_a_rule_setting_the_game_s_facts_do_not_cover_takes_facts_own_path[settings1]"
+      ],
+      "other orders not refused": [
+        "test_a_rule_setting_the_game_s_facts_do_not_cover_takes_facts_own_path[settings2]"
+      ],
+      "asked every time": [
+        "test_the_game_s_facts_are_asked_once_a_position_and_forgotten_when_full"
+      ],
+      "never forgotten": [
+        "test_the_game_s_facts_are_asked_once_a_position_and_forgotten_when_full"
+      ],
+      "forgotten one late": [
+        "test_the_game_s_facts_are_asked_once_a_position_and_forgotten_when_full"
+      ],
+      "clearings not counted": [
+        "test_the_game_s_facts_are_asked_once_a_position_and_forgotten_when_full"
+      ],
+      "chosen not the safe moves": [
+        "test_connect4_s_rule_facts_are_what_stepping_the_game_finds",
+        "test_every_question_the_rule_asks_gets_the_same_answer"
+      ]
+    }
+  }
+}

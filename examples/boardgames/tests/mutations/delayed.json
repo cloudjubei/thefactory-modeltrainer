@@ -1,0 +1,42 @@
+{
+  "file": "harness/delayed.py",
+  "tests": ["tests/test_delayed.py"],
+  "timeout": 300,
+  "mutations": [
+    {
+      "name": "proved not taken at once",
+      "old": "        if node.key in self.prover.proved:\n            node.pn, node.dn = 0, INF\n        elif",
+      "new": "        if False:\n            node.pn, node.dn = 0, INF\n        elif"
+    },
+    {
+      "name": "lost not taken at once",
+      "old": "        elif not self.facts.safe_moves(node.state):\n            node.pn, node.dn = INF, 0",
+      "new": "        elif False:\n            node.pn, node.dn = INF, 0"
+    },
+    {
+      "name": "guide not given",
+      "old": "                node.pn, node.dn = self.guide(self, node.state)",
+      "new": "                pass"
+    },
+    {
+      "name": "never pending",
+      "old": "            self.pending.add(node.key)",
+      "new": "            pass"
+    },
+    {
+      "name": "pending kept",
+      "old": "            self.pending.discard(node.key)\n",
+      "new": "            pass\n"
+    },
+    {
+      "name": "proved still expanded",
+      "old": "            if node.pn == 0:\n                return\n",
+      "new": "            if False:\n                return\n"
+    },
+    {
+      "name": "eager evaluation",
+      "old": "            self.pending.add(node.key)",
+      "new": "            self.pending.add(node.key)\n            self._expand(node) if False else BestFirst._evaluate(self, node)"
+    }
+  ]
+}

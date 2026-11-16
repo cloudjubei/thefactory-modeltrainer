@@ -1,0 +1,155 @@
+{
+  "file": "games/connect4.py",
+  "tests": ["tests/test_fast_facts.py", "tests/test_connect4.py"],
+  "timeout": 300,
+  "mutations": [
+    {
+      "name": "aligned: horizontal lines missed",
+      "old": "    for shift in (1, _H1, _H1 - 1, _H1 + 1):",
+      "new": "    for shift in (1, _H1 - 1, _H1 + 1):"
+    },
+    {
+      "name": "aligned: vertical lines missed",
+      "old": "    for shift in (1, _H1, _H1 - 1, _H1 + 1):",
+      "new": "    for shift in (_H1, _H1 - 1, _H1 + 1):"
+    },
+    {
+      "name": "aligned: one diagonal missed",
+      "old": "    for shift in (1, _H1, _H1 - 1, _H1 + 1):",
+      "new": "    for shift in (1, _H1, _H1 + 1):"
+    },
+    {
+      "name": "aligned: three in a line",
+      "old": "        if m & (m >> 2 * shift):",
+      "new": "        if m & (m >> shift):"
+    },
+    {
+      "name": "heights: a full column open",
+      "old": "        heights = [ROWS] * COLS",
+      "new": "        heights = [ROWS - 1] * COLS"
+    },
+    {
+      "name": "stones not both read",
+      "old": "                if v == piece:\n                    me |= 1 << (c * _H1 + r)\n                else:\n                    them |= 1 << (c * _H1 + r)",
+      "new": "                if v == piece:\n                    me |= 1 << (c * _H1 + r)"
+    },
+    {
+      "name": "sides swapped",
+      "old": "        board, piece = state.board, state.to_move + 1",
+      "new": "        board, piece = state.board, 2 - state.to_move"
+    },
+    {
+      "name": "full column played",
+      "old": "            if row == ROWS:\n                continue",
+      "new": "            if row > ROWS:\n                continue"
+    },
+    {
+      "name": "a win not safe",
+      "old": "                wins.append(c)\n                safe.append(c)\n",
+      "new": "                wins.append(c)\n"
+    },
+    {
+      "name": "a win's cell lost",
+      "old": "                safe.append(c)\n                cells[c] = row * COLS + c\n                continue",
+      "new": "                safe.append(c)\n                continue"
+    },
+    {
+      "name": "reply not stacked on the move",
+      "old": "                top = heights[b] + (b == c)",
+      "new": "                top = heights[b]"
+    },
+    {
+      "name": "threat above the board",
+      "old": "                if top < ROWS and _aligned(them | 1 << (b * _H1 + top)):",
+      "new": "                if _aligned(them | 1 << (b * _H1 + top)):"
+    },
+    {
+      "name": "threat by the mover",
+      "old": "_aligned(them | 1 << (b * _H1 + top))",
+      "new": "_aligned(me | 1 << (b * _H1 + top))"
+    },
+    {
+      "name": "threat ignored",
+      "old": "            if not threat:\n                safe.append(c)",
+      "new": "            if True:\n                safe.append(c)"
+    },
+    {
+      "name": "the cell's row wrong",
+      "old": "            if not threat:\n                safe.append(c)\n                cells[c] = row * COLS + c",
+      "new": "            if not threat:\n                safe.append(c)\n                cells[c] = c"
+    }
+  ],
+  "last_run": {
+    "at": "2026-11-12T09:41:38+00:00",
+    "killed": 15,
+    "survived": [],
+    "killed_by": {
+      "aligned: horizontal lines missed": [
+        "test_connect4_s_rule_facts_are_what_stepping_the_game_finds",
+        "test_every_question_the_rule_asks_gets_the_same_answer"
+      ],
+      "aligned: vertical lines missed": [
+        "test_connect4_s_rule_facts_are_what_stepping_the_game_finds",
+        "test_every_question_the_rule_asks_gets_the_same_answer",
+        "test_the_provers_decide_the_same_with_either"
+      ],
+      "aligned: one diagonal missed": [
+        "test_connect4_s_rule_facts_are_what_stepping_the_game_finds",
+        "test_every_question_the_rule_asks_gets_the_same_answer",
+        "test_the_provers_decide_the_same_with_either"
+      ],
+      "aligned: three in a line": [
+        "test_connect4_s_rule_facts_are_what_stepping_the_game_finds",
+        "test_every_question_the_rule_asks_gets_the_same_answer",
+        "test_the_provers_decide_the_same_with_either"
+      ],
+      "heights: a full column open": [
+        "test_connect4_s_rule_facts_are_what_stepping_the_game_finds",
+        "test_every_question_the_rule_asks_gets_the_same_answer"
+      ],
+      "stones not both read": [
+        "test_connect4_s_rule_facts_are_what_stepping_the_game_finds",
+        "test_every_question_the_rule_asks_gets_the_same_answer"
+      ],
+      "sides swapped": [
+        "test_connect4_s_rule_facts_are_what_stepping_the_game_finds",
+        "test_every_question_the_rule_asks_gets_the_same_answer",
+        "test_the_provers_decide_the_same_with_either"
+      ],
+      "full column played": [
+        "test_connect4_s_rule_facts_are_what_stepping_the_game_finds",
+        "test_every_question_the_rule_asks_gets_the_same_answer",
+        "test_the_provers_decide_the_same_with_either"
+      ],
+      "a win not safe": [
+        "test_connect4_s_rule_facts_are_what_stepping_the_game_finds",
+        "test_every_question_the_rule_asks_gets_the_same_answer",
+        "test_the_provers_decide_the_same_with_either"
+      ],
+      "a win's cell lost": [
+        "test_connect4_s_rule_facts_are_what_stepping_the_game_finds",
+        "test_every_question_the_rule_asks_gets_the_same_answer"
+      ],
+      "reply not stacked on the move": [
+        "test_connect4_s_rule_facts_are_what_stepping_the_game_finds",
+        "test_every_question_the_rule_asks_gets_the_same_answer"
+      ],
+      "threat above the board": [
+        "test_connect4_s_rule_facts_are_what_stepping_the_game_finds",
+        "test_every_question_the_rule_asks_gets_the_same_answer"
+      ],
+      "threat by the mover": [
+        "test_connect4_s_rule_facts_are_what_stepping_the_game_finds",
+        "test_every_question_the_rule_asks_gets_the_same_answer"
+      ],
+      "threat ignored": [
+        "test_connect4_s_rule_facts_are_what_stepping_the_game_finds",
+        "test_every_question_the_rule_asks_gets_the_same_answer"
+      ],
+      "the cell's row wrong": [
+        "test_connect4_s_rule_facts_are_what_stepping_the_game_finds",
+        "test_every_question_the_rule_asks_gets_the_same_answer"
+      ]
+    }
+  }
+}

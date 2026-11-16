@@ -6663,3 +6663,152 @@ search, bound 5,000, 8 recent maps, composition on); a position any arm cuts sho
 not counted, and at least 60 must be counted. Pre-registered: h398 (best first with maps proves at least twice as
 many as depth first with maps; refuted at 1.2 times or fewer), h399 (the same against best first with no maps), h400
 (every proof holds, and the solver, as a grader only and afterwards, finds every proved position won).
+
+BF1 result, 2026-11-11 (h398, h399, h400 supported — pre-registered; h401 after the data). 08:25Z–15:26Z on 4 workers.
+94 positions sampled (T8's game has no leaf with exceptions at 18 stones or more and none at 22); 5 cut short, all by
+best first with maps and all whose map has exceptions; 89 counted. Best first with maps proved 68 (53 of 56 whose map
+has none, 15 of 33 whose map has exceptions), depth first with maps 16 (15 and 1), best first with no maps 6 (6 and
+0): 4.25 and 11 times, past the 2-times bars. No arm refuted a position, and best first with maps proved every
+position either other arm proved. Every proof of every arm was rebuilt from the evidence and passed `composed.check`,
+and the solver, run as a grader after the arms, found every proved position won. Best first's proofs hold a median
+62 nodes (most 301); it took a median 473 seconds a position against depth first's 27. The first registered result
+of §3.7: a solver-free process proves most of the positions a whole strategy must prove, from 8 stones on, with
+rules (the maps) and search each necessary.
+
+Best first's cost, 2026-11-12 (scratch profile, never proven; the plan's first step toward a whole strategy). One
+8-stone position from BF1 proved by best first with maps (its median-time row): 572 positions evaluated, 15
+expansions, 3,709 seconds, about 6.5 seconds an evaluation, under a load average of about 210 on 10 cores. 3,054
+seconds (82%) went to 148 map searches, about 20 seconds each; across all walks the rule's facts (the safe moves at
+each new position) took 2,531 seconds and stepping the game 94 million times 2,088. So a whole game from the empty
+board at this speed is days of compute or more; the cost is the map searches' walks in Python.
+
+Faster game code, 2026-11-12 (the user's choice). Connect-4 gained `rule_facts`: its winning moves, safe moves and
+the cells they fill, from bitboards rather than by stepping the game; `harness/fast_facts.py`'s `FastFacts` uses a
+game's `rule_facts` wherever the rule asks only one-ply safety, no forcing preference and lowest-move ties, and Facts'
+own path otherwise (Facts is pinned and untouched). Equal to Facts on 4,000 random positions and in the provers'
+results on 12 positions; 9 tests; 9/9 mutants for FastFacts and 15/15 for `rule_facts`. On the profiled 8-stone BF1
+position, best first at 200 positions evaluated with the same seeds gave identical results in 384 seconds against
+942, 2.5 times (scratch measurement; load average about 240 on 10 cores). What remains is spread out: stepping the
+game for the walks' replies about 35%, the rule's choice of move about 40% with the facts' lookups, the bitboard
+facts 20%. A bitboard `step` might give another 1.5 to 2 times; more would need the game in C.
+
+Size estimate begun, 2026-11-12 (scratch, never proven; the user's choice). From BF1's evidence, the positions best
+first with maps proved took a median of 50 evaluations at 20 stones, 260 at 18, 396 at 16, 475 at 14, 978 at 12, 706
+at 10 and 1,568 at 8 (10 of 16 proved there), about 1.8 times for each two plies; carried to the empty board that is
+some 25,000 evaluations, uncertain, since the unproved positions at each count would need more. Measured directly
+instead: best first with maps and FastFacts from the empty board (40,000 evaluations, ceiling 24 hours) and from one
+6-stone position of T8's tree (15,000, 12 hours), two processes rather than four since 55 of the machine's 64 GB were
+in use by other work, with the facts and replies caches capped lower; each logs the root's proof and disproof
+numbers and its memory every 500 evaluations. No solver is read; T8's tree only supplies the 6-stone position.
+
+Size estimate, first reading, 2026-11-12 (scratch, never proven). The 6-stone position (index 0 of T8's own 6-stone
+positions shuffled with Random(17)) was NOT proved in 15,021
+evaluations (539 expansions, 4.1 hours, 2.1 GB). Its root proof number rose to 46 by 6,700 evaluations and then fell
+to 14 by the end, while the proved positions grew from 970 to 3,675 and maps from 21 to 137: the search was closing
+in, but more than 15K evaluations are needed — already above BF1's curve, which put a 6-stone position near 3K–5K.
+From the empty board, at 21,538 evaluations (914 expansions, 4.1 hours, 0.74 GB), the root proof number is 99 and
+still climbing, the disproof number 101, 1,544 positions proved and almost no maps stored (one): the map searches
+near the root find nothing, so near the top it is plain proof-number search. Reading: the 1.8×-per-two-plies curve
+underestimates — the cost grows faster near the root, where maps stop helping. The empty-board run continues to its
+40,000 budget.
+
+Size estimate, empty board finished, 2026-11-12 (scratch, never proven). NOT proved in 40,027 evaluations (1,710
+expansions, 7.6 hours, under 2 GB). The root proof number climbed the whole way — 15 at 500 evaluations, 99 at 21.5K,
+153 at 37K — with the disproof number alongside it (157); 2,477 positions proved, and two maps stored in all. So from
+the empty board this search is not converging at this budget: with no maps near the top it is plain proof-number
+search there, which BF1 showed proves little. Both points agree that BF1's curve (≈25K evaluations) was far too
+optimistic. The limit is not raw speed but that maps are only found close to the end of the game; a whole strategy
+needs either maps (or another compact proof) that hold for positions with many empty cells, or a much better guide
+to which moves to expand first.
+
+Correction, 2026-11-13. The two entries above read the near-absence of maps near the root as "the map searches near
+the root find nothing". That is wrong: with `search_below` at 5,000 (pilot 3's bound, 2026-11-10), a map is searched
+for only where the empty map's walk, stopping at proved positions, covers at most 5,000 of the side's positions; near
+the root no map was searched at all. The block is the bound, not a search that failed. Record checked before the
+next study (the user's choice, "maps for open boards"): P1/P2 (2026-10-07/08, oracle-assisted builder) found that one
+map near the frontier root shrank a subtree five- to tenfold, but each search step there walked up to 450K positions
+and long searches starved the rest of the build; W2's shared map library was used by 2 of 61 leaves (h203). Next, in
+scratch: the size of the empty map's walk at T8's own 6- to 12-stone positions, then bounds 5,000 / 50,000 / none
+at the same work.
+
+Maps for open boards, walk sizes, 2026-11-13 (scratch, never proven). The empty map's walk from T8's own positions,
+6 at each of 6, 8, 10 and 12 stones: apart from positions won at once (a walk of 1), it covers 243K-895K of the
+side's positions at 6 stones, 73K-322K at 8, 55K-303K at 10 and 15K-146K at 12, charging 8-23% of them; one walk
+takes 2-134 s. So above 12 stones every position is far past pilot 3's bound of 5,000, and no map was ever searched
+there. Pilot launched (scratchpad/sp_open.py): 4 of those positions at each of 8, 10 and 12 stones, best first with
+maps and composition, the bound at 5,000 / 50,000 / none, each arm the same work (20M lookups of the rule's facts)
+and a 40-minute ceiling, the three arms side by side so they share the machine's load. No solver.
+
+Maps for open boards, pilot result, 2026-11-14 (scratch, never proven). Of the 12 positions, 4 are won at once; of the
+other 8 (2 at 8 stones, 3 at 10, 3 at 12), each arm proved 2: the bound at 5,000 proved a 10- and
+a 12-stone position, at 50,000 and with none the same two 12-stone positions. Raising the bound bought nothing, though
+it overspent: a map search cannot stop part-way through, so the arms with a higher bound used up to 44M (50,000) and
+115M (none) lookups against the 20M budget, and one hit the 40-minute ceiling. With no bound, at 8 and 10 stones the
+whole budget went on the first map search at the root — 50 trials, each a walk of tens to hundreds of thousands of
+positions — and no map was found: a hill climb that changes one cell a trial cannot clear a map charged at 8-23% of
+its walk. With the bound at 5,000 the search made 10-30 times more evaluations and stored 3-30 maps a position, all
+deep. Reading: on open boards maps are not found by a bigger search; near the top the proof is a tree of moves, as in
+WeakC4's own strategy (a tree over 385 diagrams), and the cost there is in how many of the side's moves best first
+tries before it finds the winning one.
+
+Guide from the rule, built, 2026-11-16 (the user's choice). `harness/guided.py`: `Guided(BestFirst)` gives an unknown
+position of the side its starting numbers from the rule instead of one and one — `mobility` (one to prove, its safe
+moves to refute) and `losses(k)` (to prove, the lines the empty map loses from it, its walk stopping at proved
+positions and given up past k; to refute, its safe moves). Proved and disproved positions keep theirs, and a move's
+numbers still come from its replies, so the proofs are the same kind and checked the same way. 11 tests (every
+tic-tac-toe position proved exactly when its side wins, each proof checked by harness.composed, with and without
+maps); 11/11 mutants, two equivalent ones dropped (the two halves of the decided-position test, each enough alone; a
+walk limit of k + 1, which saturates at the same k + 1). Pilot launched (scratch, never proven; sp_guided.py): plain /
+mobility / losses(64), 4 positions at each of 8, 10, 12 and 14 stones from T8's tree, the bound at 5,000, 20M lookups
+and 40 minutes each, side by side. No solver.
+
+Guide from the rule, pilot result, 2026-11-16 (scratch, never proven). 16 positions, 5 won at once; of the other 11,
+plain best first proved 3 (a 10-, a 12- and a 14-stone position), mobility and losses(64) 4 each (those three and one
+more at 14 stones), at the same 20M lookups. On the 10-stone proof all three share, the work fell from 15.6M (plain) to
+12.3M (mobility) and 10.6M (losses). A modest gain, mostly the mobility half: losses ordered almost exactly as
+mobility did (the same evaluations at 8 of 11 positions). Where the work goes: about 30 evaluations an expansion,
+since every new child — up to seven moves, seven replies each — gets the leaf step's map search when it is created,
+whether the search ever selects it or not. No earlier entry on evaluating a position only once it is selected
+(delayed evaluation, a standard proof-number search variant) was found in the record.
+
+Delayed evaluation, built, 2026-11-16 (the user's choice). `harness/delayed.py`: `Delayed(Guided)` gives a new
+position only what is free — proved already, no safe move, else the guide's starting numbers (one and one with no
+guide) — and runs its leaf step (the empty map; a map search where the walk is small) only once the search selects
+it, expanding it at once if that does not decide it; the budget counts leaf steps. 12 tests (every tic-tac-toe
+position proved exactly when its side wins, each proof checked by harness.composed, with and without maps, with no
+guide, mobility and losses; fewer leaf steps than evaluating every new position); 7/7 mutants, two equivalent ones
+dropped (a leaf step for a position not pending, and stopping after a disproof, neither reachable from the search).
+Pilot launched (scratch, never proven; sp_delayed.py): delayed with no guide and with mobility, on the guide pilot's
+16 positions at the same 20M lookups; the guide pilot's eager arms are its comparison, deterministic and judged by
+work. A 2-position smoke test at 300K lookups: 31 leaf steps and 30 expansions where eager evaluation made 37 and 1.
+
+Delayed evaluation, pilot result, 2026-11-16 (scratch, never proven). On the guide pilot's 11 open positions (8-14
+stones) at the same 20M lookups: delayed with no guide proved 7 (eager: 3 with no guide, 4 with mobility), delayed
+with mobility 6; nothing refuted. Delayed proofs at 12 stones came for 3 of 3 positions (eager: 1), at 10 stones for 2
+of 3 (eager: 1). The work fell where both proved: a 14-stone position from 2.1M lookups (eager mobility) to 0.6M, a
+12-stone one from 3.4M to 2.9M (no guide) and 0.9M (mobility). Per position, delayed search makes 10-40 times more
+expansions for the same work: leaf steps now go only to positions the search selects. With evaluation delayed,
+mobility adds nothing overall (6 against 7; better at some positions, worse at others). Caveat: this scratch script
+stored no proofs, so none was re-checked here; a registered run must rebuild and check every one, as BF1 did.
+
+DL1 registered and launched, 2026-11-16 (the user's choice, "register it"). `harness/floor_dl1.py` (9 tests, 16/16
+mutants), `scripts/c4_delayed.py`, `tests/test_c49_dl1_evidence.py` (rebuilds and checks every proof). Sample: 12 of
+T8's own positions at each of 8, 10, 12, 14 and 16 stones (seed 23), none the empty map wins outright, none of the
+pilots' 16; 60 positions. Arms: delayed (harness.delayed, no guide) and eager (harness.best_first), both with maps and
+composition, 20M lookups of the rule's facts, 50 trials a map search, bound 5,000, reuse 8, ceiling 1 h. h402:
+delayed proves at least twice as many (refuted at 1.2× or less; at least 40 counted). h403: every proof holds by
+harness.composed and the solver as grader. Launched 11:25Z on 4 workers (load average ~370); log
+checkpoints/runs/c49_dl1.log, evidence/c49_dl1.json.gz.
+
+DL1 result, 2026-11-16 (registered run, 20,944 s on 4 workers). All 60 positions counted (no arm reached the 1 h
+ceiling; the longest took 1,879 s). Delayed proved 40, eager 30: 1.33 times as many, between the refute line (1.2) and
+the claim (2.0), so h402 is INCONCLUSIVE. Neither arm disproved anything; eager proved none that delayed did not. Every
+position the solver graded is a win for the side (60 of 60). By count of stones (delayed / eager, of 12): 8: 4/3,
+10: 7/6, 12: 7/3, 14: 10/8, 16: 12/10. After the data (descriptive, not a claim): delayed's lead is largest at small
+budgets, proofs within 1M lookups 11 against 4, 2M 16/7, 5M 27/12, 10M 35/23, 20M 40/30; on the 30 both proved,
+eager needed a median 2.4 times delayed's work. Total work spent: delayed 584M, eager 814M lookups. Reading: delayed
+evaluation is a real, consistent gain in work (more than twice as fast to a proof) but at 20M eager closes much of
+the gap in count; the pilot's 7 against 3 overstated it. The 20 positions neither proved are concentrated at 8-12
+stones (8, 5, 5 of 12 open for delayed at 8, 10, 12).
+h403 SUPPORTED: all 70 proofs (40 delayed, 30 eager), rebuilt from the stored proofs, pass harness.composed's check,
+and the solver, grading only, finds every proved position won.

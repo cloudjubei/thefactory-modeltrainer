@@ -843,9 +843,44 @@ rule standalone and in decision-list order, by ply.
     (before: 0), 14 of 18 at 8–12 stones, all 54 checked; 8 positions hit the hour ceiling and are left out.
     With no maps (plain proof-number search): 8 of 46 and 0 of 36; where both proved, maps used 59 times fewer
     evaluations and proofs 7.5 times smaller. Neither half works alone.
-  - **BF1, registered 2026-11-11 and running:** `harness/floor_bf1.py`, `scripts/c4_best_first.py`; T8's leaf positions,
-    8 per stone count 8–22 and kind; h398 (best first with maps ≥ 2× depth first with maps), h399 (≥ 2× best first
-    with no maps), h400 (every proof holds; the solver grades afterwards). Run log `checkpoints/runs/c49_bf1.log`.
+  - **BF1 result (h398, h399, h400 supported — pre-registered; h401 after the data):** on 89 of T8's leaf positions
+    at 4,000 positions evaluated, best first with maps proved 68, depth first with maps 16, best first with no maps
+    6; every proof held, and the solver (grader only) found every proved position won. 15 of 33 whose map needs
+    exceptions; 5 positions cut short at an hour, all in best first. 08:25Z–15:26Z.
+  - **Whole strategy, no solver (user's choice, 2026-11-12):** a complete certified first-player strategy from the
+    empty board, found with no solver, written as a file and compared with 106,044 bits (oracle-assisted) and 39,728
+    (WeakC4's game through our coder). Record checked: the only earlier empty-board work (h78) used the solver.
+    Cost, profiled: one 8-stone proof took 3,709 s for 572 evaluations; 82% in map searches, inside them the rule's
+    facts and stepping the game in Python. A whole game at this speed is days or more.
+    Faster game code (user's choice), done: `rule_facts` + `harness/fast_facts.py`, identical results, 2.5× on the
+    profiled position. Remaining cost spread over stepping, the rule's choice and the facts.
+    Size estimate (user's choice), running: BF1's curve (≈1.8× evaluations per two plies) suggests ~25K evaluations
+    from the empty board; measured directly from the empty board (40K budget) and one 6-stone position (15K).
+    First reading: the 6-stone position is unproved at 15K (root pn 46 → 14, closing in); the empty board at 21.5K
+    has root pn 99 and rising, with almost no maps found near the root. The curve underestimates near the top.
+    Finished: the empty board is unproved at 40K (root pn 153 and still rising, two maps stored in all). Not
+    converging. Corrected 11-13: near the root no map was SEARCHED (search_below 5,000 skips any position whose
+    walk is larger), so the block is the bound, not failed searches.
+  - **Maps for open boards (user's choice, 2026-11-13):** record checked (P1/P2: a root map shrinks a subtree 5-10×
+    but each search step walks up to 450K positions; W2's library reused by 2/61). Scratch: walk sizes at T8's 6-12
+    stone positions, then best first with bounds 5,000 / 50,000 / none at the same work (rule-facts lookups).
+    Result (scratch): every non-trivial walk at 6-12 stones is 15K-895K positions; each bound proved 2 of 8 at the
+    same work, the larger bounds overspending up to 5.8× on root searches that found no map. Maps are not the way
+    near the top: there the proof is a tree of moves, and its cost is how many moves best first tries.
+  - **Guide from the rule (user's choice, 2026-11-16):** `harness/guided.py` (mobility; losses(k), the empty map's
+    lost lines, capped), 11 tests, 11/11 mutants. Scratch pilot: plain / mobility / losses(64) at 8-14 stones,
+    equal work. Then register on a fresh sample if a guide helps.
+    Result (scratch): 3/11 plain, 4/11 mobility and losses, 20-30% less work on shared proofs; modest. Each
+    expansion costs ~30 evaluations, every new child getting a map search whether or not it is ever selected.
+  - **Delayed evaluation (user's choice, 2026-11-16):** `harness/delayed.py`, a new position's leaf step runs only
+    once it is selected; 12 tests, 7/7 mutants. Scratch pilot: delayed plain / mobility on the same 16 positions.
+    Result (scratch): delayed proved 7/11 open positions (eager 3/11; with mobility 4/11), 10-40× more expansions
+    for the same work; mobility adds nothing once delayed. Next: register delayed against eager on a fresh sample.
+    DL1 registered (h402 delayed ≥2× eager; h403 every proof holds), 60 fresh positions at 8-16 stones,
+    launched 2026-11-16 11:25Z.
+    DL1 result: delayed 40/60, eager 30/60 (1.33×), h402 INCONCLUSIVE; eager proved none delayed missed.
+    After the data: delayed is >2× ahead at budgets up to 5M lookups (27 vs 12) and needs a median 2.4× less work
+    where both prove; 20 positions open, mostly at 8-12 stones. h403 SUPPORTED: all 70 proofs hold. Delayed becomes the default best-first search.
   - **Next (proposed, not decided): maps patched by proofs.** Keep a map that fails at only a few positions, and
     prove the positions on its failing lines where the rule has a choice, each with its own node, so the composed
     strategy wins. The solver-free form of the exceptions the oracle-assisted builder used.

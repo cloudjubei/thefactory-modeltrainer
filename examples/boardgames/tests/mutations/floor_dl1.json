@@ -1,0 +1,87 @@
+{
+  "file": "harness/floor_dl1.py",
+  "tests": ["tests/test_floor_dl1.py"],
+  "timeout": 300,
+  "mutations": [
+    {
+      "name": "wrong spec accepted",
+      "old": "e.get(\"spec\") != \"harness.floor_dl1\" or ",
+      "new": "False or "
+    },
+    {
+      "name": "settings ignored",
+      "old": " or e.get(\"settings\") != settings(spec)\n",
+      "new": " or False\n"
+    },
+    {
+      "name": "source ignored",
+      "old": "            or e.get(\"source_sha256\") != source.get(\"sha256\")):",
+      "new": "            or False):"
+    },
+    {
+      "name": "cut counted",
+      "old": "counted = [r for r in rows if not any(r[\"arms\"][arm][\"ceiling\"] for arm in ARMS)]",
+      "new": "counted = list(rows)"
+    },
+    {
+      "name": "one arm's cut only",
+      "old": "not any(r[\"arms\"][arm][\"ceiling\"] for arm in ARMS)",
+      "new": "not r[\"arms\"][\"delayed\"][\"ceiling\"]"
+    },
+    {
+      "name": "unknown counted as proved",
+      "old": "proved = {arm: sum(r[\"arms\"][arm][\"result\"] is True",
+      "new": "proved = {arm: sum(r[\"arms\"][arm][\"result\"] is not False"
+    },
+    {
+      "name": "too few still judged",
+      "old": "enough = len(counted) >= spec[\"min_positions\"]",
+      "new": "enough = True"
+    },
+    {
+      "name": "min off by one",
+      "old": "enough = len(counted) >= spec[\"min_positions\"]",
+      "new": "enough = len(counted) > spec[\"min_positions\"]"
+    },
+    {
+      "name": "cut proofs not checked",
+      "old": "proofs = [(r, arm) for r in rows for arm",
+      "new": "proofs = [(r, arm) for r in counted for arm"
+    },
+    {
+      "name": "check ignored",
+      "old": "all(check(r, arm) and r[\"value\"] > 0",
+      "new": "all(r[\"value\"] > 0"
+    },
+    {
+      "name": "grader ignored",
+      "old": "all(check(r, arm) and r[\"value\"] > 0",
+      "new": "all(check(r, arm)"
+    },
+    {
+      "name": "draw passes",
+      "old": "and r[\"value\"] > 0 for",
+      "new": "and r[\"value\"] >= 0 for"
+    },
+    {
+      "name": "no proofs supported",
+      "old": "sound = (\"inconclusive\" if not proofs",
+      "new": "sound = (\"supported\" if not proofs"
+    },
+    {
+      "name": "arms swapped",
+      "old": "verdict(proved[\"delayed\"], proved[\"eager\"], spec)",
+      "new": "verdict(proved[\"eager\"], proved[\"delayed\"], spec)"
+    },
+    {
+      "name": "cut miscounted",
+      "old": "\"cut\": len(rows) - len(counted)",
+      "new": "\"cut\": len(counted)"
+    },
+    {
+      "name": "pilot settings unpinned",
+      "old": "\"pilot_stones\", \"pilot_per\", \"pilot_seed\", \"work\"",
+      "new": "\"work\""
+    }
+  ]
+}

@@ -449,9 +449,15 @@ One entry per step, oldest first. What is still open is in §7.
 The file's code looks near its floor for this game: the last four coding studies each found under 1% of the file
 (§5). A smaller file now needs a smaller game or a different language. Nothing in this section has been measured.
 
-- **Finding it without a solver.** This comes first. The verifying walk is a proof that needs no solver, so a process
-  can prove positions from the bottom up and use each proof in place of the solver above it. Whether the builder can
-  find maps this way, and how much larger the result is, has not been measured.
+- **Finding it without a solver (measured in part, §3.7 of the plan).** The verifying walk is a proof that needs no
+  solver. Local search scored by the lines a map fails was refuted at ply 10 (h166, h170). Best-first proving
+  (proof-number search) with maps as proofs of whole subtrees, on 89 leaf positions of T8's game at the same work,
+  proved 68, against 16 for depth-first proving with maps (h398) and 6 for the same search with no maps (h399).
+  Every proof held, checked against every reply, and the solver, used only to grade afterwards, found every proved
+  position won (h400). It proved 15 of the 33 positions whose map here needs the solver's exceptions (h401). On open
+  positions of T8's game (8-16 stones, none the empty map wins), delaying each new position's evaluation until the
+  search selects it proved 40 of 60 against 30 for evaluating every new position, short of the registered 2 times
+  (h402, inconclusive); where both proved it needed a median 2.4 times less work, and all 70 proofs held (h403). Not yet measured: a whole strategy from the empty board built this way, and its size against this file.
 
 - **Where the gap to WeakC4 lies (scratch, never proven).** Written through T8's coder under its own rule setting
   ("exact" ties, ten levels), WeakC4's game takes 39,728 bits against our 106,044; the count had priced it at 123,881.

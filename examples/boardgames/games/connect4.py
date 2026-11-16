@@ -11,6 +11,16 @@ from dataclasses import dataclass, replace
 ROWS = 6
 COLS = 7
 _LINE_DIRS = ((0, 1), (1, 0), (1, 1), (1, -1))  # horizontal, vertical, two diagonals
+_H1 = ROWS + 1
+
+
+def _aligned(bits: int) -> bool:
+    """Whether `bits` (a column-major bitboard, ROWS + 1 bits a column) holds four in a line."""
+    for shift in (1, _H1, _H1 - 1, _H1 + 1):
+        m = bits & (bits >> shift)
+        if m & (m >> 2 * shift):
+            return True
+    return False
 
 
 @dataclass(frozen=True)
@@ -167,6 +177,45 @@ class Connect4:
         from harness.solver import optimal_columns
 
         return optimal_columns(state) or None
+
+    def rule_facts(self, state: C4State) -> tuple:
+        """(the moves that win now, the safe moves — those after which the opponent cannot win at once, a winning move
+        among them — {safe move: the cell it fills}), each in column order, from bitboards rather than by stepping
+        the game: what harness.steady_state.Facts finds with one-ply safety, for harness.fast_facts."""
+        board, piece = state.board, state.to_move + 1
+        me = them = 0
+        heights = [ROWS] * COLS
+        for c in range(COLS):
+            for r in range(ROWS):
+                v = board[r * COLS + c]
+                if v == 0:
+                    heights[c] = r
+                    break
+                if v == piece:
+                    me |= 1 << (c * _H1 + r)
+                else:
+                    them |= 1 << (c * _H1 + r)
+        wins, safe, cells = [], [], {}
+        for c in range(COLS):
+            row = heights[c]
+            if row == ROWS:
+                continue
+            bit = 1 << (c * _H1 + row)
+            if _aligned(me | bit):
+                wins.append(c)
+                safe.append(c)
+                cells[c] = row * COLS + c
+                continue
+            threat = False
+            for b in range(COLS):
+                top = heights[b] + (b == c)
+                if top < ROWS and _aligned(them | 1 << (b * _H1 + top)):
+                    threat = True
+                    break
+            if not threat:
+                safe.append(c)
+                cells[c] = row * COLS + c
+        return wins, safe, cells
 
     # --- internals ---
     def _landing_row(self, board: tuple, col: int) -> int:

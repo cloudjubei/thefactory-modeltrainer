@@ -380,6 +380,10 @@
       "sha256": "e877e788751341b3f158fe121d40f0e2c08faaea6c74be5c69bb13d95d02da45",
       "started": "2026-10-20T08:39:48+00:00"
     },
+    "c49_bf1.json.gz": {
+      "sha256": "f42960458a6f9cbb9bd016b09311b89e976c975e33a9d80d55417e4d4fe3d94a",
+      "started": "2026-11-11T08:25:31+00:00"
+    },
     "c49_build_profile.json.gz": {
       "sha256": "a637ac4a5151ad1a5e31a4455aab27a2d03b14518b5c117a3828db8e9efd6334",
       "started": "2026-10-08T09:48:47+00:00"
@@ -407,6 +411,10 @@
     "c49_depth_cost.json.gz": {
       "sha256": "727d0f5c070008022f9029a0117d197936b5ba9a80fc70fb7585c6f4fa6d81c0",
       "started": "2026-10-05T19:23:14+00:00"
+    },
+    "c49_dl1.json.gz": {
+      "sha256": "b2a0460b645eaa9a37d25e38727097012952787c5a41620437e7351d4c198e95",
+      "started": "2026-11-16T11:25:22+00:00"
     },
     "c49_e1.json.gz": {
       "sha256": "f5b09d9068b25f7dfc0e6ff7b6e39f0cc15b8b583a9c71379e905eaf0d2d090a",
