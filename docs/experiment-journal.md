@@ -6812,3 +6812,9 @@ the gap in count; the pilot's 7 against 3 overstated it. The 20 positions neithe
 stones (8, 5, 5 of 12 open for delayed at 8, 10, 12).
 h403 SUPPORTED: all 70 proofs (40 delayed, 30 eager), rebuilt from the stored proofs, pass harness.composed's check,
 and the solver, grading only, finds every proved position won.
+
+Delayed size run launched, 2026-11-17 (the user's choice, "size run, delayed"; scratch, never proven). sp_size_delayed.py
+(scratchpad): delayed best-first with maps (harness.delayed, no guide), DL1's settings, from the empty board and from
+6-stone position 0 of T8's tree, the same targets as the eager size runs (which stopped unproved: empty 40K
+evaluations / 7.6 h, ply6:0 15K / 4.1 h). Budget 1B lookups of the rule's facts, ceiling 12 h, stop at 5 GB; logs
+the root's pn/dn, nodes and memory every 2,000 expansions. Smoke test (300K lookups) ran clean.

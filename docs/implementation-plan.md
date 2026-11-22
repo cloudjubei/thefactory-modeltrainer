@@ -880,7 +880,9 @@ rule standalone and in decision-list order, by ply.
     launched 2026-11-16 11:25Z.
     DL1 result: delayed 40/60, eager 30/60 (1.33×), h402 INCONCLUSIVE; eager proved none delayed missed.
     After the data: delayed is >2× ahead at budgets up to 5M lookups (27 vs 12) and needs a median 2.4× less work
-    where both prove; 20 positions open, mostly at 8-12 stones. h403 SUPPORTED: all 70 proofs hold. Delayed becomes the default best-first search.
+    where both prove; 20 positions open, mostly at 8-12 stones. h403 SUPPORTED: all 70 proofs hold.
+  - **Size run, delayed (user's choice, 2026-11-17):** scratch, delayed best-first from the empty board and 6-stone
+    position 0 (the eager size runs' targets), 1B lookups, 12 h, 5 GB stop. Shows how far a whole proof is. Delayed becomes the default best-first search.
   - **Next (proposed, not decided): maps patched by proofs.** Keep a map that fails at only a few positions, and
     prove the positions on its failing lines where the rule has a choice, each with its own node, so the composed
     strategy wins. The solver-free form of the exceptions the oracle-assisted builder used.
