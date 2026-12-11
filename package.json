@@ -2,7 +2,7 @@
   "name": "thefactory-modeltrainer",
   "version": "0.1.0",
   "description": "Generic model-training orchestration for the Overseer: experiment campaigns over trainer-conformant projects, with LLM judging and proposing. BlackSwanExperiments is the first consumer.",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "author": "Kamil Chmurzynski <cloudjubei@gmail.com>",
   "private": false,
   "type": "module",
